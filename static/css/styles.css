@@ -437,9 +437,13 @@ img { max-width: 100%; display: block; }
   .cart-layout { grid-template-columns: minmax(0,1.5fr) minmax(260px,.8fr); }
 }
 
-@media (min-width: 1024px) {
-  .milk-splash-canvas { display: block; }
+@media (min-width: 761px) {
+  /* Keep the liquid visible on compact desktop/tablet widths through the animated PNG fallback. */
   .milk-splash-fallback { display: block; }
+}
+@media (min-width: 1024px) {
+  /* GPU rendering is reserved for wider screens; the same liquid animation falls back below 1024px. */
+  .milk-splash-canvas { display: block; }
 }
 
 /* Compact desktop/tablet tuning keeps the two-column product stage balanced. */
@@ -1052,8 +1056,8 @@ img { max-width: 100%; display: block; }
 .conveyor-item.is-current:hover { transform: none; }
 
 
-/* DESKTOP HERO GLASS LABELS: native borders remain visible even when backdrop-filter is unsupported. */
-@media (min-width: 1024px) {
+/* DESKTOP/TABLET HERO GLASS LABELS: native borders remain visible without relying on backdrop-filter. */
+@media (min-width: 761px) {
   .hero-product-category,
   .hero-kicker,
   .hero-product-ingredients,
@@ -1062,17 +1066,19 @@ img { max-width: 100%; display: block; }
     position: relative;
     isolation: isolate;
     border: 1px solid rgba(202, 177, 190, .78);
-    background-color: rgba(255, 252, 250, .88);
+    background-color: rgba(255, 252, 250, .90);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96), 0 5px 18px rgba(113, 81, 97, .055);
     -webkit-backdrop-filter: blur(12px) saturate(1.13);
     backdrop-filter: blur(12px) saturate(1.13);
     box-sizing: border-box;
   }
   .hero-product-category {
+    width: fit-content;
+    max-width: 100%;
     padding: 5px 11px;
     border-radius: 999px;
-    font-size: 11px;
-    letter-spacing: .16em;
+    font-size: clamp(10px, .86vw, 11px);
+    letter-spacing: .14em;
   }
   .hero-kicker {
     display: table;
@@ -1080,7 +1086,7 @@ img { max-width: 100%; display: block; }
     margin: 0 0 11px;
     padding: 6px 12px;
     border-radius: 999px;
-    font-size: clamp(13px, 1.12vw, 15px);
+    font-size: clamp(12px, 1.12vw, 15px);
     line-height: 1.38;
   }
   .hero-product-ingredients {
@@ -1089,15 +1095,17 @@ img { max-width: 100%; display: block; }
     margin: 20px 0 24px;
     padding: 8px 13px;
     border-radius: 14px;
-    font-size: clamp(15px, 1.28vw, 18px);
+    font-size: clamp(13px, 1.28vw, 18px);
     line-height: 1.45;
+    overflow-wrap: anywhere;
   }
   .hero-product-note {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
     padding: 6px 11px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: clamp(11px, .98vw, 13px);
     line-height: 1.35;
   }
   .hero-footnote {
@@ -1106,7 +1114,17 @@ img { max-width: 100%; display: block; }
     margin: 16px 0 0;
     padding: 6px 11px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: clamp(10px, .92vw, 12px);
     line-height: 1.4;
   }
+}
+
+/* Compact 761–1023px desktop/tablet layouts use slightly tighter chips to avoid copy collisions. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .hero-product-category { padding: 4px 9px; }
+  .hero-kicker { margin-bottom: 7px; padding: 5px 10px; font-size: 12px; }
+  .hero-product-ingredients { margin: 14px 0 18px; padding: 6px 10px; font-size: 13px; }
+  .hero-product-meta { flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
+  .hero-product-note { padding: 5px 9px; font-size: 11px; }
+  .hero-footnote { margin-top: 11px; padding: 5px 9px; font-size: 10px; }
 }
