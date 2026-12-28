@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+  <meta name="description" content="MELLOWDAY — MILKSHAKES & BUNS. Демонстрационный проект для портфолио: девять авторских напитков и булочек в нежной пастельной эстетике.">
+  <title>MELLOWDAY — MILKSHAKES & BUNS</title>
+  <link rel="icon" type="image/svg+xml" href="./static/assets/icons/favicon.svg">
+  <link rel="preload" as="image" href="./static/assets/images/strawberry-cloud.png" fetchpriority="high">
+  <link rel="stylesheet" href="./static/css/styles.css">
+  <script type="module" src="./static/js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <!-- Desktop header: compact brand mark and three screen-navigation controls. -->
+  <header class="topbar" aria-label="Главная навигация">
+    <a class="brand brand--header" href="#menu" data-screen="menu" aria-label="MELLOWDAY — на главную">
+      <span class="brand__word">MELLOWDAY</span>
+      <span class="brand__sub">MILKSHAKES &amp; BUNS</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Разделы сайта">
+      <a class="nav-link is-current" href="#menu" data-screen="menu" aria-current="page">Меню <span aria-hidden="true">↗</span></a>
+      <a class="nav-link" href="#cart" data-screen="cart">Корзина <span class="nav-cart-badge is-empty" id="cart-count" aria-label="В корзине 0 товаров">0</span></a>
+      <a class="nav-link" href="#contacts" data-screen="contacts">Контакты <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="topbar__note"><span class="status-dot" aria-hidden="true"></span> сладкие моменты рядом</div>
+  </header>
+
+  <!-- App shell: layered menu, cart and contact screens share one navigation state. -->
+  <main class="app-shell" id="app-shell" tabindex="-1">
+    <section class="screen menu-screen is-active" id="menu-screen" aria-labelledby="menu-heading" aria-hidden="false">
+      <div class="page-container menu-container">
+        <!-- Intro copy: brand note and the short English phrase stay aligned to the left edge. -->
+        <div class="intro-line">
+          <span class="eyebrow"><span class="eyebrow__sparkle" aria-hidden="true">✳</span> Маленькая пауза для большого настроения</span>
+          <span class="intro-line__note">Made slowly · enjoyed fully</span>
+        </div>
+
+        <!-- Main product stage: transparent product photography, desktop 3D splash and interactive lens. -->
+        <section class="product-stage" aria-label="Выбранный продукт">
+          <div class="hero-media is-milkshake" id="hero-media" data-product="strawberry-cloud" data-kind="milkshake">
+            <canvas class="milk-splash-canvas" id="milk-splash-canvas" aria-hidden="true"></canvas>
+            <!-- Local CSS milk fallback: a dimensional ring and suspended drops for browsers without WebGL. -->
+            <div class="milk-splash-fallback" aria-hidden="true">
+              <!-- Photorealistic RGBA fallback is shown only when the browser cannot create a WebGL context. -->
+              <img class="milk-splash-fallback__image" src="./static/assets/images/milk-splash-fallback.png" alt="" width="1280" height="853" decoding="async">
+            </div>
+            <img
+              class="hero-product-image"
+              id="hero-product-image"
+              data-kind="milkshake"
+              src="./static/assets/images/strawberry-cloud.png"
+              alt="Розовый клубничный милкшейк со сливочной шапочкой и свежей клубникой"
+              width="231"
+              height="560"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <!-- A masked duplicate adds a vertical soft-focus falloff on mobile milkshake photography. -->
+            <div class="hero-product-blur" aria-hidden="true">
+              <img id="hero-product-blur-image" src="./static/assets/images/strawberry-cloud.png" alt="" width="231" height="560">
+            </div>
+            <!-- The reveal layer is a magnified copy clipped around the current pointer position. -->
+            <div class="product-lens-reveal" id="product-lens-reveal" aria-hidden="true">
+              <img id="lens-image" src="./static/assets/images/strawberry-cloud.png" alt="" width="231" height="560">
+            </div>
+            <div class="product-lens" id="product-lens" aria-hidden="true"><span class="product-lens__shine"></span></div>
+          </div>
+
+          <!-- Product copy changes with the active menu item; bun-specific wording is set by app.js. -->
+          <div class="hero-product-info" id="hero-product-info">
+            <span class="micro-label hero-product-category" id="hero-product-category">Милкшейк</span>
+            <p class="hero-kicker" id="hero-product-kicker">Нежность в каждом глотке</p>
+            <h1 class="hero-product-title" id="menu-heading"><span id="hero-product-title">Strawberry Cloud</span><span class="title-dot" aria-hidden="true">.</span></h1>
+            <p class="hero-product-ingredients" id="hero-product-ingredients">Клубника · ванильное мороженое · молоко</p>
+            <div class="hero-product-meta">
+              <span class="hero-product-price" id="hero-product-price">990 ₽</span>
+              <span class="meta-divider" aria-hidden="true"></span>
+              <span class="hero-product-note" id="hero-product-note">Густой, нежный, твой</span>
+            </div>
+            <button class="button button--primary hero-add-button" id="hero-add-button" type="button">
+              Добавить в корзину <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="hero-footnote"><span aria-hidden="true">✧</span> Выбери вкус — остальное подождёт</p>
+          </div>
+        </section>
+
+        <section class="conveyor-section" aria-labelledby="conveyor-heading">
+          <div class="conveyor-heading-row">
+            <div>
+              <span class="micro-label">THE SWEET LINE-UP</span>
+              <h2 class="conveyor-heading" id="conveyor-heading">Лови свой вкус</h2>
+            </div>
+            <div class="conveyor-controls">
+              <span class="carousel-status" id="carousel-status" aria-live="polite">Коллекция движется сама</span>
+              <button class="carousel-toggle" id="carousel-toggle" type="button" aria-pressed="false" aria-label="Приостановить автопрокрутку">
+                <span class="control-icon" aria-hidden="true">Ⅱ</span><span class="control-label">Пауза</span>
+              </button>
+            </div>
+          </div>
+          <div class="conveyor-viewport" id="conveyor-viewport" role="listbox" aria-label="Выбор одного из девяти продуктов">
+            <div class="conveyor-track" id="conveyor-track"></div>
+          </div>
+          <p class="conveyor-caption">Листай, выбирай и возвращайся к любимому.</p>
+        </section>
+
+        <div class="menu-bottom-note" aria-label="Информация о меню">
+          <span>6 MILKSHAKES</span><i aria-hidden="true"></i><span>3 SWEET BUNS</span><i aria-hidden="true"></i><span>JUST FOR YOU</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart screen: in-memory item selection and a demonstration-only request form. -->
+    <section class="screen cart-screen" id="cart-screen" aria-labelledby="cart-heading" aria-hidden="true">
+      <div class="page-container cart-container">
+        <div class="section-overline"><span class="eyebrow__sparkle" aria-hidden="true">✳</span> YOUR LITTLE WISHLIST</div>
+        <div class="section-header">
+          <div>
+            <p class="hero-kicker">Пусть хорошее настроение будет с собой</p>
+            <h1 class="section-title" id="cart-heading">Твоя корзина<span class="title-dot">.</span></h1>
+            <p class="section-lead">Всё, что хочется попробовать, — в одном месте.</p>
+          </div>
+          <div class="cart-summary-pill"><span id="cart-total-count">0</span> <span>позиций</span></div>
+        </div>
+
+        <div class="cart-layout">
+          <section class="glass-panel cart-list-panel" aria-label="Выбранные продукты">
+            <div class="panel-topline"><span class="micro-label">YOUR SELECTION</span><span class="panel-sparkle" aria-hidden="true">✦</span></div>
+            <div class="cart-empty" id="cart-empty">
+              <div class="empty-illustration" aria-hidden="true"><span class="empty-orb empty-orb--pink"></span><span class="empty-orb empty-orb--cream"></span><span class="empty-glass">♡</span></div>
+              <h2>Пока здесь тихо</h2>
+              <p>Добавь любимый милкшейк или булочку — и они появятся здесь.</p>
+              <button class="button button--primary" id="open-product-picker-empty" type="button">Выбрать продукты <span class="button-arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <button class="button button--outline add-product-button" id="open-product-picker" type="button">Добавить продукт <span aria-hidden="true">＋</span></button>
+          </section>
+
+          <aside class="glass-panel cart-total-panel" aria-label="Итого по корзине">
+            <div class="cart-total-panel__top"><span class="micro-label">A LITTLE SUMMARY</span><span class="cart-heart" aria-hidden="true">♡</span></div>
+            <h2>Итого</h2>
+            <div class="total-row"><span>Продуктов</span><strong id="cart-total-count-side">0</strong></div>
+            <div class="total-row total-row--grand"><span>Общая сумма</span><strong id="cart-total-price">0 ₽</strong></div>
+            <div class="total-divider"></div>
+            <p class="cart-total-caption">Каждый вкус — повод сделать день чуточку приятнее.</p>
+            <button class="button button--primary button--wide" id="open-order-form" type="button">Оставить заявку <span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="demo-inline-note">Демо-проект: заявки и платежи не принимаются.</p>
+          </aside>
+        </div>
+        <div class="cart-bottom-decoration"><span>GOOD THINGS TAKE TIME</span><span aria-hidden="true">✧</span><span>AND SWEET THINGS TOO</span></div>
+      </div>
+    </section>
+
+    <!-- Contacts screen: explicit placeholders, a decorative map and the large footer. -->
+    <section class="screen contacts-screen" id="contacts-screen" aria-labelledby="contacts-heading" aria-hidden="true">
+      <div class="page-container contacts-container">
+        <div class="section-overline"><span class="eyebrow__sparkle" aria-hidden="true">✳</span> FIND YOUR MELLOW</div>
+        <div class="section-header contacts-header">
+          <div>
+            <p class="hero-kicker">Мы бы с радостью встретились</p>
+            <h1 class="section-title" id="contacts-heading">Загляни к нам<span class="title-dot">.</span></h1>
+            <p class="section-lead">Пока мы только мечтаем о своём пространстве — детали появятся позже.</p>
+          </div>
+          <div class="contacts-stamp" aria-hidden="true"><span>SEE YOU</span><strong>SOON</strong><i>♡</i></div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="glass-panel contact-card contact-card--address">
+            <span class="contact-icon" aria-hidden="true">⌖</span>
+            <span class="micro-label">COME FIND US</span>
+            <h2>Где мы находимся</h2>
+            <p>Укажите адрес заведения</p>
+            <span class="contact-card__foot">LOCATION · TO BE ADDED</span>
+          </article>
+          <article class="glass-panel contact-card contact-card--phone">
+            <span class="contact-icon" aria-hidden="true">⌁</span>
+            <span class="micro-label">SAY HELLO</span>
+            <h2>Контактный номер</h2>
+            <p>Укажите контактный номер</p>
+            <span class="contact-card__foot">PHONE · TO BE ADDED</span>
+          </article>
+          <article class="glass-panel contact-card contact-card--hours">
+            <span class="contact-icon" aria-hidden="true">◷</span>
+            <span class="micro-label">TAKE YOUR TIME</span>
+            <h2>Время работы</h2>
+            <p>Укажите часы работы</p>
+            <span class="contact-card__foot">HOURS · TO BE ADDED</span>
+          </article>
+          <article class="glass-panel contact-card contact-card--details">
+            <span class="contact-icon" aria-hidden="true">✧</span>
+            <span class="micro-label">THE LITTLE DETAILS</span>
+            <h2>Ещё несколько деталей</h2>
+            <div class="detail-line"><span>Способ получения</span><strong>Самовывоз</strong></div>
+            <div class="detail-line"><span>Оплата</span><strong>Ссылка будет позже</strong></div>
+            <div class="detail-line"><span>Дополнительно</span><strong>Уточните условия до открытия</strong></div>
+          </article>
+        </div>
+
+        <section class="map-section" aria-labelledby="map-heading">
+          <div class="map-copy">
+            <span class="micro-label">THE PLACE TO BE</span>
+            <h2 id="map-heading">Скоро на карте</h2>
+            <p>Адрес заведения будет указан позже</p>
+            <div class="map-actions">
+              <button class="map-button" type="button" disabled>Google Maps <span aria-hidden="true">↗</span></button>
+              <button class="map-button" type="button" disabled>Яндекс Карты <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="map-preview" role="img" aria-label="Декоративная схема улиц без реального адреса и координат">
+            <div class="map-block map-block--one"></div><div class="map-block map-block--two"></div><div class="map-block map-block--three"></div><div class="map-block map-block--four"></div>
+            <div class="map-road map-road--one"></div><div class="map-road map-road--two"></div><div class="map-road map-road--three"></div><div class="map-road map-road--four"></div>
+            <div class="map-pin"><span>♡</span></div>
+            <span class="map-label map-label--one">A SWEET SPOT</span><span class="map-label map-label--two">MELLOWDAY</span>
+            <span class="map-scale">NO REAL LOCATION · DEMO ONLY</span>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-topline"><span class="micro-label">SWEET MOMENTS LIVE HERE</span><span class="footer-sparkle" aria-hidden="true">✳</span></div>
+          <p class="footer-subtitle">Наши социальные сети</p>
+          <div class="social-links" aria-label="Социальные сети">
+            <button class="social-button social-placeholder" type="button" aria-label="Telegram — ссылка будет добавлена позже"><span aria-hidden="true">tg</span> Telegram <i aria-hidden="true">↗</i></button>
+            <button class="social-button social-placeholder" type="button" aria-label="ВКонтакте — ссылка будет добавлена позже"><span aria-hidden="true">vk</span> VK <i aria-hidden="true">↗</i></button>
+            <button class="social-button social-placeholder" type="button" aria-label="Pinterest — ссылка будет добавлена позже"><span aria-hidden="true">p</span> Pinterest <i aria-hidden="true">↗</i></button>
+          </div>
+          <div class="footer-logo" aria-label="MELLOWDAY">MELLOWDAY</div>
+          <div class="footer-bottom">
+            <span>© <span id="footer-year">2026</span> MELLOWDAY · MILKSHAKES &amp; BUNS</span>
+            <span class="footer-bottom__motto">MAKE TODAY A LITTLE SWEETER <span aria-hidden="true">♡</span></span>
+          </div>
+          <div class="disclaimer-panel">Демонстрационный проект для портфолио. Не связан с реальным заведением или каким-либо ИП. Контакты, адрес, цены и условия заказа являются демонстрационными. Заказы и платежи не принимаются.</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating mobile navigation replaces the desktop header on narrow screens. -->
+  <nav class="mobile-nav" aria-label="Быстрая навигация">
+    <a class="mobile-nav__item is-current" href="#menu" data-screen="menu" aria-current="page"><span class="mobile-nav__icon" aria-hidden="true">⌂</span><span>Меню</span></a>
+    <a class="mobile-nav__item" href="#cart" data-screen="cart"><span class="mobile-nav__icon" aria-hidden="true">♡</span><span>Корзина</span><span class="mobile-nav__badge is-empty" id="mobile-cart-count">0</span></a>
+    <a class="mobile-nav__item" href="#contacts" data-screen="contacts"><span class="mobile-nav__icon" aria-hidden="true">⌖</span><span>Контакты</span></a>
+  </nav>
+
+  <!-- Cart dialog one: product picker populated from the single canonical catalog. -->
+  <dialog class="glass-dialog product-dialog" id="product-dialog" aria-labelledby="product-dialog-heading">
+    <div class="dialog-header">
+      <div><span class="micro-label">PICK SOMETHING LOVELY</span><h2 id="product-dialog-heading">Добавить продукт</h2></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+    </div>
+    <p class="dialog-lead">Выбери ещё один вкус — он сразу появится в корзине.</p>
+    <div class="product-picker-list" id="product-picker-list"></div>
+    <div class="dialog-footnote">В меню ровно девять позиций: шесть милкшейков и три булочки.</div>
+  </dialog>
+
+  <!-- Cart dialog two: validates inputs locally and discards all values without transmission. -->
+  <dialog class="glass-dialog order-dialog" id="order-dialog" aria-labelledby="order-dialog-heading">
+    <div class="dialog-header">
+      <div><span class="micro-label">A LITTLE NOTE FOR US</span><h2 id="order-dialog-heading">Детали заявки</h2></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+    </div>
+    <p class="demo-notice">Демонстрационная форма. Введённые данные никуда не отправляются и не сохраняются.</p>
+    <form id="order-form" novalidate>
+      <div class="form-grid">
+        <label class="form-field"><span>Имя</span><input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required minlength="2" maxlength="60"></label>
+        <label class="form-field"><span>Телефон</span><input type="tel" name="phone" id="pickup-phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></label>
+        <label class="form-field"><span>Дата самовывоза</span><input type="date" name="date" id="pickup-date" required></label>
+        <label class="form-field"><span>Удобное время</span><input type="time" name="time" required></label>
+      </div>
+      <label class="consent-check"><input type="checkbox" name="personal-data-consent" required><span>Согласен(-а) на обработку персональных данных</span></label>
+      <p class="legal-demo-note">Это демонстрация интерфейса. Чекбокс не является юридически действительным механизмом согласия для реального коммерческого сервиса.</p>
+      <div class="payment-row">
+        <div><strong>Перейти к оплате</strong><span>Ссылка на оплату будет добавлена позже.</span></div>
+        <button class="button button--primary" id="payment-button" type="button" disabled>Перейти к оплате <span class="button-arrow" aria-hidden="true">↗</span></button>
+      </div>
+      <div class="form-actions">
+        <button class="button button--outline" type="button" data-close-dialog>Отмена</button>
+        <button class="button button--soft" type="submit">Проверить форму <span class="button-arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Optional font consent: external font styles are loaded only after an affirmative choice. -->
+  <dialog class="glass-dialog consent-dialog" id="font-consent-dialog" aria-labelledby="consent-heading">
+    <div class="consent-orb" aria-hidden="true"></div>
+    <span class="micro-label">A SMALL PRIVACY CHOICE</span>
+    <h2 id="consent-heading">Согласие на использование Cookie</h2>
+    <p>Чтобы показать фирменную типографику, сайт может загрузить необязательные шрифты Unbounded и Raleway с Google Fonts. Это внешний сетевой запрос; сам по себе он не означает, что Google Fonts устанавливает cookie. Аналитика, рекламные трекеры и необязательные cookie здесь не используются.</p>
+    <p class="consent-storage-note">Сохраняется только ваш выбор шрифтов в локальном хранилище браузера. Личные данные не запрашиваются и не передаются.</p>
+    <div class="consent-actions">
+      <button class="button button--primary" type="button" data-font-choice="yes">Да</button>
+      <button class="button button--outline" type="button" data-font-choice="necessary">Принять только необходимые</button>
+      <button class="button button--quiet" type="button" data-font-choice="no">Нет</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Allow crawlers to fetch the page so they can read its HTML noindex directives.
+User-agent: *
+Allow: /
