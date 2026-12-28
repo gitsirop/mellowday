@@ -343,6 +343,7 @@ export class MilkSplash3D {
     this.contextLost = false;
     this.enabled = false;
     this.fallback = false;
+    this.webglFailed = false;
     this.phase = 'idle';
     this.phaseStarted = 0;
     this.burst = 0;
@@ -354,13 +355,16 @@ export class MilkSplash3D {
     this.frame = 0;
     this.fallbackTimer = 0;
 
-    this.desktopQuery = window.matchMedia('(min-width: 1024px)');
+    // Desktop animation begins at 761px; the heavier WebGL renderer is reserved for 1024px+.
+    this.desktopQuery = window.matchMedia('(min-width: 761px)');
+    this.webglQuery = window.matchMedia('(min-width: 1024px)');
     this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.handleEnvironmentChange = () => this.syncEnvironment();
     this.handleResize = () => this.resize();
     this.handleContextLost = (event) => {
       event.preventDefault();
       this.contextLost = true;
+      this.webglFailed = true;
       this.enabled = false;
       this.stopFrame();
       this.canvas.classList.remove('is-visible');
@@ -371,6 +375,7 @@ export class MilkSplash3D {
     };
     this.handleContextRestored = () => {
       this.contextLost = false;
+      this.webglFailed = false;
       this.fallback = false;
       this.initialized = false;
       this.program = null;
@@ -382,9 +387,11 @@ export class MilkSplash3D {
     this.canvas?.addEventListener('webglcontextlost', this.handleContextLost, false);
     this.canvas?.addEventListener('webglcontextrestored', this.handleContextRestored, false);
     this.desktopQuery.addEventListener?.('change', this.handleEnvironmentChange);
+    this.webglQuery.addEventListener?.('change', this.handleEnvironmentChange);
     this.motionQuery.addEventListener?.('change', this.handleEnvironmentChange);
     // Older WebKit versions expose MediaQueryList.addListener instead of addEventListener.
     if (!this.desktopQuery.addEventListener) this.desktopQuery.addListener(this.handleEnvironmentChange);
+    if (!this.webglQuery.addEventListener) this.webglQuery.addListener(this.handleEnvironmentChange);
     if (!this.motionQuery.addEventListener) this.motionQuery.addListener(this.handleEnvironmentChange);
     document.addEventListener('visibilitychange', this.handleEnvironmentChange);
     window.addEventListener('resize', this.handleResize, { passive: true });
@@ -392,10 +399,10 @@ export class MilkSplash3D {
     this.syncEnvironment();
   }
 
-  // Toggle the scene live when a responsive preview crosses the desktop breakpoint.
+  // Keep the decorative animation on all desktop/tablet widths; use WebGL only when the viewport is wide enough.
   syncEnvironment() {
-    const shouldEnable = this.desktopQuery.matches && !this.motionQuery.matches && !document.hidden;
-    if (!shouldEnable) {
+    const shouldAnimate = this.desktopQuery.matches && !this.motionQuery.matches && !document.hidden;
+    if (!shouldAnimate) {
       this.enabled = false;
       this.stopFrame();
       if (this.pendingProductRender) {
@@ -411,19 +418,19 @@ export class MilkSplash3D {
       return;
     }
 
-    if (this.canvas) this.canvas.hidden = false;
-    if (this.fallback && !this.contextLost) {
-      this.enabled = false;
-      this.canvas.hidden = true;
-      this.fallbackHost?.classList.add('has-milk-splash-fallback');
+    // At 761–1023px, preserve the complete milk burst/retract timeline with the local transparent PNG.
+    // This also keeps product changes animated on compact desktop windows and tablet landscape layouts.
+    if (!this.webglQuery.matches || this.webglFailed || this.contextLost) {
+      this.activateFallback();
       if (this.hasShownProduct && !this.fallbackHost?.classList.contains('splash-hold')) {
         this.startFallbackBurst();
       }
       return;
     }
 
+    if (this.canvas) this.canvas.hidden = false;
     try {
-      if (!this.initialized || this.contextLost || !this.gl) {
+      if (!this.initialized || !this.gl) {
         const contextOptions = {
           alpha: true,
           antialias: true,
@@ -438,12 +445,14 @@ export class MilkSplash3D {
         this.initialize();
       }
       this.enabled = true;
-      // Hide the static transparent splash only after WebGL has initialized successfully.
+      this.fallback = false;
+      // Hide the static splash only after WebGL has initialized successfully.
       this.fallbackHost?.classList.add('has-webgl-milk');
       this.fallbackHost?.classList.remove('has-milk-splash-fallback');
       this.resize();
       if (this.hasShownProduct) this.startBurst();
     } catch (error) {
+      this.webglFailed = true;
       console.warn('MELLOWDAY milk splash switched to its local fallback:', error.message);
       this.activateFallback();
       if (this.hasShownProduct) this.startFallbackBurst();

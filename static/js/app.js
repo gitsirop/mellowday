@@ -1,7 +1,7 @@
 import { PRODUCTS, formatPrice } from './data.js';
 import { Cart } from './cart.js';
 import { ProductCarousel } from './carousel.js';
-import { MilkSplash3D } from './milk-splash.js';
+import { MilkSplash3D } from './milk-splash.js?v=20261228-3';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
