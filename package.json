@@ -1,6 +1,6 @@
 {
   "name": "mellowday-static-site",
-  "version": "2.0.3",
+  "version": "2.0.5",
   "private": true,
   "type": "module",
   "description": "Static MELLOWDAY portfolio website for GitHub Pages",
