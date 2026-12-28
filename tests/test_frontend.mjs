@@ -75,8 +75,8 @@ test('cart change callback fires after a state mutation', () => {
 // Static entry-point checks ensure the site is deployable at the repository root or a Pages subpath.
 test('root index references relative CSS and JavaScript modules', () => {
   const html = readProjectFile('index.html');
-  assert.match(html, /href="\.\/static\/css\/styles\.css"/);
-  assert.match(html, /src="\.\/static\/js\/app\.js"/);
+  assert.match(html, /href="\.\/static\/css\/styles\.css\?v=20261228-3"/);
+  assert.match(html, /src="\.\/static\/js\/app\.js\?v=20261228-3"/);
   assert.match(html, /content="noindex, nofollow, noarchive"/);
   assert.doesNotMatch(html, /\/api\//);
 });
@@ -305,15 +305,15 @@ test('touch lens has a stable hold interval and a smooth fade-out', () => {
 // Desktop label chips use native CSS borders so Chrome paints them even without backdrop-filter support.
 test('desktop hero labels use larger, real borders instead of negative-z pseudo-elements', () => {
   const css = readProjectFile('static/css/styles.css');
-  const desktopLabels = css.match(/\/\* DESKTOP HERO GLASS LABELS[\s\S]*?@media \(min-width: 1024px\) \{[\s\S]*?\n\}/)?.[0] || '';
+  const desktopLabels = css.match(/\/\* DESKTOP\/TABLET HERO GLASS LABELS[\s\S]*?@media \(min-width: 761px\) \{[\s\S]*?\n\}/)?.[0] || '';
   assert.ok(desktopLabels.length > 0);
   assert.match(desktopLabels, /border: 1px solid rgba\(202, 177, 190, \.78\)/);
-  assert.match(desktopLabels, /background-color: rgba\(255, 252, 250, \.88\)/);
-  assert.match(desktopLabels, /font-size: 11px/);
-  assert.match(desktopLabels, /font-size: clamp\(13px, 1\.12vw, 15px\)/);
-  assert.match(desktopLabels, /font-size: clamp\(15px, 1\.28vw, 18px\)/);
-  assert.match(desktopLabels, /font-size: 13px/);
-  assert.match(desktopLabels, /font-size: 12px/);
+  assert.match(desktopLabels, /background-color: rgba\(255, 252, 250, \.90\)/);
+  assert.match(desktopLabels, /font-size: clamp\(10px, \.86vw, 11px\)/);
+  assert.match(desktopLabels, /font-size: clamp\(12px, 1\.12vw, 15px\)/);
+  assert.match(desktopLabels, /font-size: clamp\(13px, 1\.28vw, 18px\)/);
+  assert.match(desktopLabels, /font-size: clamp\(11px, \.98vw, 13px\)/);
+  assert.match(desktopLabels, /font-size: clamp\(10px, \.92vw, 12px\)/);
   assert.doesNotMatch(desktopLabels, /::before/);
 });
 
@@ -328,8 +328,11 @@ test('selected product tile keeps an inset outline at the clipping boundary', ()
 // WebGL availability is reevaluated when responsive preview width or reduced-motion preference changes.
 test('desktop milk scene reinitializes across responsive and motion preference changes', () => {
   const splash = readProjectFile('static/js/milk-splash.js');
-  assert.match(splash, /this\.desktopQuery = window\.matchMedia\('\(min-width: 1024px\)'\)/);
+  assert.match(splash, /this\.desktopQuery = window\.matchMedia\('\(min-width: 761px\)'\)/);
+  assert.match(splash, /this\.webglQuery = window\.matchMedia\('\(min-width: 1024px\)'\)/);
   assert.match(splash, /this\.desktopQuery\.addEventListener\?\.\('change', this\.handleEnvironmentChange\)/);
+  assert.match(splash, /this\.webglQuery\.addEventListener\?\.\('change', this\.handleEnvironmentChange\)/);
+  assert.match(splash, /!this\.webglQuery\.matches \|\| this\.webglFailed \|\| this\.contextLost/);
   assert.match(splash, /this\.motionQuery\.addEventListener\?\.\('change', this\.handleEnvironmentChange\)/);
   assert.match(splash, /if \(this\.hasShownProduct\) this\.startBurst\(\)/);
   assert.match(splash, /webglcontextrestored/);
@@ -375,4 +378,27 @@ test('desktop milk fallback is visible before JS and hidden only after WebGL suc
   assert.match(css, /\.hero-media\.has-webgl-milk \.milk-splash-fallback\s*\{[\s\S]*?opacity: 0 !important;[\s\S]*?visibility: hidden/);
   assert.match(splash, /classList\.add\('has-webgl-milk'\)/);
   assert.match(splash, /classList\.remove\('has-webgl-milk'\)/);
+});
+
+
+// Desktop/tablet appearance and transitions must not be hidden behind the larger WebGL-only breakpoint.
+test('desktop borders and milk fallback begin at 761px while WebGL remains 1024px+', () => {
+  const css = readProjectFile('static/css/styles.css');
+  const splash = readProjectFile('static/js/milk-splash.js');
+  const html = readProjectFile('index.html');
+  assert.match(css, /@media \(min-width: 761px\)[\s\S]*?\.milk-splash-fallback \{ display: block; \}/);
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*?\.milk-splash-canvas \{ display: block; \}/);
+  assert.match(css, /DESKTOP\/TABLET HERO GLASS LABELS[\s\S]*?@media \(min-width: 761px\)/);
+  assert.match(splash, /matchMedia\('\(min-width: 761px\)'\)/);
+  assert.match(splash, /matchMedia\('\(min-width: 1024px\)'\)/);
+  assert.match(splash, /!this\.webglQuery\.matches \|\| this\.webglFailed \|\| this\.contextLost/);
+  assert.match(html, /styles\.css\?v=20261228-3/);
+  assert.match(html, /app\.js\?v=20261228-3/);
+});
+
+test('app cache-busts the changed milk module and records the deployed build id', () => {
+  const html = readProjectFile('index.html');
+  const app = readProjectFile('static/js/app.js');
+  assert.match(html, /name="mellowday-build" content="2026\.12\.28\.3"/);
+  assert.match(app, /from '\.\/milk-splash\.js\?v=20261228-3'/);
 });
